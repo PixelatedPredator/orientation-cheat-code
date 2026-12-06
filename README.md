@@ -6,6 +6,7 @@ reproducibility track at DSG, IIT Roorkee.
 
 **Utkarsh Jain** · B.Tech 2nd year, Biosciences and Bioengineering, IIT Roorkee · 25124045
 
+- This repo: https://github.com/PixelatedPredator/orientation-cheat-code
 - Paper: https://openreview.net/forum?id=zrCGvLOrTL
 - Authors' code: https://github.com/sciai-lab/are-my-molecules-aligned
 - Slides: https://claude.ai/artifact/87PE2QDE6E9mm5NbNXRYDh (PDF copy in `presentation/`)
@@ -83,5 +84,11 @@ an older torch_geometric or switch to Linux.
 ## Credit
 
 The notebook and the code it calls are by the paper's authors, under the MIT
-licence in `notebooks/LICENSE-upstream-MIT`. The paper and its figures belong to
-its authors. The notes, results and changes are mine.
+licence in `notebooks/LICENSE-upstream-MIT`.
+
+The paper is by Peter Lippmann, Roman Remme, Manuel V. Klockow and Fred A. Hamprecht,
+published on OpenReview under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+`notes/annotated-paper.pdf` is that paper with my own annotations added; the
+annotations are my only change.
+
+The handwritten notes, results and notebook changes are mine.
