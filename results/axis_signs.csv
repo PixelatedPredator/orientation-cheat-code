@@ -1,0 +1,6 @@
+n_molecules,signs,room,kl_qm9_as_stored,kl_randomly_rotated
+5000,matter,8pi^2,0.6876,-0.0072
+5000,ignored,8pi^2 (wrong),2.1063,1.3939
+5000,ignored,2pi^2,0.7200,0.0076
+100000,matter,8pi^2,0.8885,-0.0010
+100000,ignored,2pi^2,0.8521,-0.0009

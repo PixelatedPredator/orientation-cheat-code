@@ -25,7 +25,7 @@ usual held-out test set can't catch it because it comes from the same pipeline.
 |---|---|
 | `setup/` | Script that builds the environment, and a check that it works |
 | `notebooks/` | `01_pca_by_hand` and `02_ks_test_and_kl`: my own versions of the PCA, KS test and KL steps. `demo_qm9_my_run`: my executed copy of the authors' QM9 demo notebook, with my edits and extra cells (see below). Their MIT licence is next to it. |
-| `ablations/` | One page per ablation: [1. changing k in the KL estimate](ablations/01_k_sweep.md) |
+| `ablations/` | One page per ablation: [1. changing k in the KL estimate](ablations/01_k_sweep.md), [2. lines or arrows: ignoring the axis signs](ablations/02_axis_signs.md) |
 | `results/` | My KL-vs-sample-size plot and the raw numbers as CSV |
 | `notes/` | My handwritten rough notes from reading the paper, and my annotated copy of the paper |
 | `proposal/` | My BYOP proposal |
