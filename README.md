@@ -23,7 +23,8 @@ usual held-out test set can't catch it because it comes from the same pipeline.
 
 | Folder | What |
 |---|---|
-| `notebooks/` | My executed copy of the authors' QM9 demo notebook, with my edits and extra cells (see below). Their MIT licence is next to it. |
+| `setup/` | Script that builds the environment, and a check that it works |
+| `notebooks/` | `01_pca_by_hand` and `02_ks_test_and_kl`: my own versions of the PCA, KS test and KL steps. `demo_qm9_my_run`: my executed copy of the authors' QM9 demo notebook, with my edits and extra cells (see below). Their MIT licence is next to it. |
 | `results/` | My KL-vs-sample-size plot and the raw numbers as CSV |
 | `notes/` | My handwritten rough notes from reading the paper, and my annotated copy of the paper |
 | `proposal/` | My BYOP proposal |
@@ -48,28 +49,31 @@ minute of compute.
 
 ## How to rerun it
 
-1. Clone the authors' repo, then `uv python pin 3.11` and `uv sync --extra cpu`
-2. `mkdir -p data`, then `uv run jupyter lab`
+1. Run `setup/setup.sh`. It clones the authors' repo, installs it and pins `torch-geometric` to 2.7.0 (see the bug below)
+2. In the authors' repo: `source .venv/bin/activate`, `mkdir -p data`, then `jupyter lab`. Don't use `uv run`, because it can undo the pin
 3. Open `notebooks/demo_qm9_my_run.ipynb` from this repo. My changes from their demo are:
    - `NUM_WORKERS = 2` (8 hangs in Jupyter on macOS)
    - `N_MOLS = 1000` (the pairwise matrix at 50,000 molecules is about 10 GB of RAM)
-   - `radial_cutoff=False` in `build_qm9_module` (needed on macOS, see below)
+   - `radial_cutoff=False` in `build_qm9_module` (needed with torch_geometric 2.8.1, see below)
    - classifier and regressor training switched off
    - two extra cells at the end: the sample-size sweep, and the rotated control
 
-## A bug I hit: it doesn't run on macOS as shipped
+## A bug I hit: a fresh install can't build the graphs
 
-The CPU extra installs macOS wheels for `torch-cluster`, `torch-scatter` and
-`torch-sparse`, so Mac support was clearly intended. But torch_geometric 2.8.1
-builds `radius_graph` on `pyg-lib`, which has no macOS wheel, so loading data fails with:
+The authors don't pin `torch-geometric`, so a fresh install picks up 2.8.1. That version
+builds `radius_graph` on `pyg-lib`, which isn't in the repo's dependencies, so loading data
+with a radius cutoff fails with:
 
 ```
 ImportError: 'radius_graph' requires 'pyg-lib>=0.6.0'
 ```
 
-The orientation analysis only uses atom positions, so setting `radial_cutoff=False`
-gets past it. The classifier needs graph edges, though, so to run it I'll either pin
-an older torch_geometric or switch to Linux.
+I first thought this was only a macOS problem, but the same call gives the same error on Linux.
+
+The fix is to pin `torch-geometric==2.7.0`, which still uses `torch-cluster`, and the repo
+does install that. `setup/setup.sh` does this and `setup/check_env.py` checks it. My first
+run (`demo_qm9_my_run.ipynb`) got around it with `radial_cutoff=False` instead, which works
+for the orientation analysis because that only uses atom positions.
 
 ## What's next
 
